@@ -465,7 +465,7 @@ tests, CI, tooling)
 
 ---
 
-## [0.15.0] - 2026-10-26 → 10-30 · Pinky Plans, privacy and security hardening, the landing page and Discover at / (current)
+## [0.15.0] - 2026-10-26 → 10-30 · Pinky Plans, privacy and security hardening, the landing page and Discover at /
 
 ### Features
 - **Pinky Plans**: a mutual Pinky opens a private space for the two of you, with a shared plan both confirm, one shared note, curated real-place date ideas, Pause and End kindly; the safety page prefills where and when [d83c658] [b0da6ea] [8b61bb4] [c818e01] [1342c7b] [e1d6748]
@@ -508,6 +508,64 @@ tests, CI, tooling)
 
 ---
 
+## [0.16.0] - 2026-10-30 → 12-03 · The phone app, Sign in with Apple, safer chat and a 3D map (current)
+
+### Features
+- **Jurrgun phone app** (Android and iPhone): the live site in a web view with Android back, an offline screen, outside links in the browser, jurrgun:// links and a loading bar [df3564b] [1a9bd95] [14334df] [283dee2] [625de1e]
+- App sign-in goes through the phone's browser and back into the app (Google, LINE and Apple) [53bcead] [1b1fbd7] [66b12b6] [9b88449] [1c6078f]
+- **Push notifications in the app**: the "Notifications on this phone" switch drives native push, asking permission only on that tap [983067d] [a5f53ba]
+- **App lock** with Face ID or fingerprint, falling back to the phone's passcode [c83a4e7]
+- **Home-screen widget "Your next table"**: start time and countdown, never a title; the place only when allowed, never for 💘 or women-only tables [c77189b] [6c60ad4] [0f0324a]
+- **Sign in with Apple**, on the site and in the app [a6cd70b] [52f88f9] [f5e7954]
+- **Discover map in 3D**: Mapbox Standard with day and night light and 3D buildings, plus Mapbox light, dark, streets and satellite styles [440055d] [e57ffcb]
+- Bolder event pins, and Regular Tables still taking people appear on the map as their own pins [85b6eef]
+- Partners: a public page at /partners for organisers, venues and communities, Thai first; "become a partner" links open it [204d7bd] [2987315] [9d8d77e] [ef98d07] [79e2daf] [6fcb879]
+- Co-host invites lapse after 72 hours, or 24 hours before the event if sooner [71a2bc5] [06634bd]
+- Pinky Plans follow-ups: the home-safe check only on the day, a Thai read of the date ideas, a plainly labelled Block with a confirm step [817a50e] [b47de30] [1945461]
+- A women-only event asks for the private gender at RSVP, with a remembered "Not now" [3663879] [7fe1a6c] [83240c9]
+
+### UX/UI
+- Empty states end in one next step; Learn links to hosting [3b3575d]
+- Me folds its three lists; leaving unsaved edits asks first; tab labels a touch bigger for Thai [92bf496] [9acdd0f]
+- App touches: tap the current tab to scroll to the top, no long-press callouts on chrome, pull-to-refresh only on lists, the status bar follows the page [2b539dc] [0479c84] [53b856d] [0c3fddb]
+- "Add to home screen" line on Me while a table is coming up [e6cc925] [53b1b58]
+- Discover: open Filters takes the whole row on phones and tablets; the map key toggle shows open or closed [3dc65d1] [f7f92f2]
+- Onboarding at 200% text keeps Thai words whole; profile scale buttons are 44px [9c8559f] [bcf6f38]
+- Plain bug sweep: "More events" heading, Learn keeps Me current for screen readers, empty Notifications offers a next step [98fb6a5]
+
+### Trust & safety
+- **Contact details in profile text show as ••••** until two people have connected; the author still sees them [5350d48] [8f69e6e] [fc8b5e8] [d00d0e8] [f6ac5f3]
+- **Chat alerts for moderators**: money mentions or one message sent to 3+ people open an alert, never an automatic action; members can ask the team to check [c3a2962] [87c01d9] [ea1d94f]
+- Sign-up trap field stops simple bots, with no outside service [ed3761c]
+- Event payment links say which site they go to [46c60d0]
+- A removed or blocked host's private hangout link is hidden [a668f67]
+- Bangkok resident tag paused: no resident quota or priority until there's a real check [78057a4]
+- A ban or suspension never stops a deleted account being deleted [c258ea9]
+- Partner counts and quiz totals leave out demo and test accounts [83c013f] [f33045d]
+
+### Legal & privacy
+- **One "Delete account"** in the Privacy centre with a clear confirm step (App Store 5.1.1); reports kept 2 years [3ab830f] [72f5071] [1044f54]
+- Sign-up and "Help your table" ask only what a feature needs now [03a7cbf] [b8a74c5] [a61cb4a]
+- The 💘 welcome no longer asks or keeps dating "reasons" and "challenges"; old answers deleted and no longer exported [54c4eb7] [fc630f5] [d1f5b28] [bdb6c7a] [ba74ce8]
+- Privacy notice covers chat scam checks, Expo push and Sign in with Apple; Mapbox listed as a map processor [928461e] [90316c1] [3f641ad] [440055d]
+- One hash key for IPs, sign-in usernames and anonymous questions (IP_HASH_SECRET) [b742725]
+
+### Fixes
+- My events no longer fails for members with nothing booked [91cb496]
+- Photos shrink on the phone before upload [5d6515d]
+- Smoother scrolling on Android phones [b9f43c4]
+- App icons are opaque; splash and Android icon keep transparent edges [1f2e044] [be0ec26]
+- The web build never loads the widget or phone notifications [835a494]
+
+### Platform
+- The site's CSS is served once as a cached stylesheet, not inlined in every page [15524a5] [35aeeff] [7463a31]
+- Migrations 0035 to 0037 [9b88449] [a5f53ba] [a6cd70b]
+- Screenshot script flags tap targets under 44px and can use a throwaway session [beda95b] [d319bf1]
+- datingquiz.md: the whole Bangkok Type quiz in one Markdown file, generated from the code [edf5edb]
+- Tests and schema: password-hashing timeouts, landings test, a declared column [3534d93] [a2852d2] [fb03d9f]
+
+---
+
 [0.0.1]: https://github.com/thesandoman/jurrgun/compare/29cf49a...85e6dc7
 [0.1.0]: https://github.com/thesandoman/jurrgun/compare/85e6dc7...1ccb922
 [0.2.0]: https://github.com/thesandoman/jurrgun/compare/1ccb922...673bc4e
@@ -524,6 +582,7 @@ tests, CI, tooling)
 [0.13.0]: https://github.com/thesandoman/jurrgun/compare/6fdf581...573cd91
 [0.14.0]: https://github.com/thesandoman/jurrgun/compare/573cd91...d67e0f0
 [0.15.0]: https://github.com/thesandoman/jurrgun/compare/d67e0f0...40cd973
+[0.16.0]: https://github.com/thesandoman/jurrgun/compare/40cd973...edf5edb
 
 <!-- commit links -->
 [29cf49a]: https://github.com/thesandoman/jurrgun/commit/29cf49a
@@ -993,3 +1052,98 @@ tests, CI, tooling)
 [f90795a]: https://github.com/thesandoman/jurrgun/commit/f90795a
 [fc3df9c]: https://github.com/thesandoman/jurrgun/commit/fc3df9c
 [fcdbd17]: https://github.com/thesandoman/jurrgun/commit/fcdbd17
+[df3564b]: https://github.com/thesandoman/jurrgun/commit/df3564b
+[1a9bd95]: https://github.com/thesandoman/jurrgun/commit/1a9bd95
+[14334df]: https://github.com/thesandoman/jurrgun/commit/14334df
+[283dee2]: https://github.com/thesandoman/jurrgun/commit/283dee2
+[625de1e]: https://github.com/thesandoman/jurrgun/commit/625de1e
+[53bcead]: https://github.com/thesandoman/jurrgun/commit/53bcead
+[1b1fbd7]: https://github.com/thesandoman/jurrgun/commit/1b1fbd7
+[66b12b6]: https://github.com/thesandoman/jurrgun/commit/66b12b6
+[9b88449]: https://github.com/thesandoman/jurrgun/commit/9b88449
+[1c6078f]: https://github.com/thesandoman/jurrgun/commit/1c6078f
+[983067d]: https://github.com/thesandoman/jurrgun/commit/983067d
+[a5f53ba]: https://github.com/thesandoman/jurrgun/commit/a5f53ba
+[c83a4e7]: https://github.com/thesandoman/jurrgun/commit/c83a4e7
+[c77189b]: https://github.com/thesandoman/jurrgun/commit/c77189b
+[6c60ad4]: https://github.com/thesandoman/jurrgun/commit/6c60ad4
+[0f0324a]: https://github.com/thesandoman/jurrgun/commit/0f0324a
+[a6cd70b]: https://github.com/thesandoman/jurrgun/commit/a6cd70b
+[52f88f9]: https://github.com/thesandoman/jurrgun/commit/52f88f9
+[f5e7954]: https://github.com/thesandoman/jurrgun/commit/f5e7954
+[440055d]: https://github.com/thesandoman/jurrgun/commit/440055d
+[e57ffcb]: https://github.com/thesandoman/jurrgun/commit/e57ffcb
+[85b6eef]: https://github.com/thesandoman/jurrgun/commit/85b6eef
+[204d7bd]: https://github.com/thesandoman/jurrgun/commit/204d7bd
+[2987315]: https://github.com/thesandoman/jurrgun/commit/2987315
+[9d8d77e]: https://github.com/thesandoman/jurrgun/commit/9d8d77e
+[ef98d07]: https://github.com/thesandoman/jurrgun/commit/ef98d07
+[79e2daf]: https://github.com/thesandoman/jurrgun/commit/79e2daf
+[6fcb879]: https://github.com/thesandoman/jurrgun/commit/6fcb879
+[71a2bc5]: https://github.com/thesandoman/jurrgun/commit/71a2bc5
+[06634bd]: https://github.com/thesandoman/jurrgun/commit/06634bd
+[817a50e]: https://github.com/thesandoman/jurrgun/commit/817a50e
+[b47de30]: https://github.com/thesandoman/jurrgun/commit/b47de30
+[1945461]: https://github.com/thesandoman/jurrgun/commit/1945461
+[3663879]: https://github.com/thesandoman/jurrgun/commit/3663879
+[7fe1a6c]: https://github.com/thesandoman/jurrgun/commit/7fe1a6c
+[83240c9]: https://github.com/thesandoman/jurrgun/commit/83240c9
+[3b3575d]: https://github.com/thesandoman/jurrgun/commit/3b3575d
+[92bf496]: https://github.com/thesandoman/jurrgun/commit/92bf496
+[9acdd0f]: https://github.com/thesandoman/jurrgun/commit/9acdd0f
+[2b539dc]: https://github.com/thesandoman/jurrgun/commit/2b539dc
+[0479c84]: https://github.com/thesandoman/jurrgun/commit/0479c84
+[53b856d]: https://github.com/thesandoman/jurrgun/commit/53b856d
+[0c3fddb]: https://github.com/thesandoman/jurrgun/commit/0c3fddb
+[e6cc925]: https://github.com/thesandoman/jurrgun/commit/e6cc925
+[53b1b58]: https://github.com/thesandoman/jurrgun/commit/53b1b58
+[3dc65d1]: https://github.com/thesandoman/jurrgun/commit/3dc65d1
+[f7f92f2]: https://github.com/thesandoman/jurrgun/commit/f7f92f2
+[9c8559f]: https://github.com/thesandoman/jurrgun/commit/9c8559f
+[bcf6f38]: https://github.com/thesandoman/jurrgun/commit/bcf6f38
+[98fb6a5]: https://github.com/thesandoman/jurrgun/commit/98fb6a5
+[5350d48]: https://github.com/thesandoman/jurrgun/commit/5350d48
+[8f69e6e]: https://github.com/thesandoman/jurrgun/commit/8f69e6e
+[fc8b5e8]: https://github.com/thesandoman/jurrgun/commit/fc8b5e8
+[d00d0e8]: https://github.com/thesandoman/jurrgun/commit/d00d0e8
+[f6ac5f3]: https://github.com/thesandoman/jurrgun/commit/f6ac5f3
+[c3a2962]: https://github.com/thesandoman/jurrgun/commit/c3a2962
+[87c01d9]: https://github.com/thesandoman/jurrgun/commit/87c01d9
+[ea1d94f]: https://github.com/thesandoman/jurrgun/commit/ea1d94f
+[ed3761c]: https://github.com/thesandoman/jurrgun/commit/ed3761c
+[46c60d0]: https://github.com/thesandoman/jurrgun/commit/46c60d0
+[a668f67]: https://github.com/thesandoman/jurrgun/commit/a668f67
+[78057a4]: https://github.com/thesandoman/jurrgun/commit/78057a4
+[c258ea9]: https://github.com/thesandoman/jurrgun/commit/c258ea9
+[83c013f]: https://github.com/thesandoman/jurrgun/commit/83c013f
+[f33045d]: https://github.com/thesandoman/jurrgun/commit/f33045d
+[3ab830f]: https://github.com/thesandoman/jurrgun/commit/3ab830f
+[72f5071]: https://github.com/thesandoman/jurrgun/commit/72f5071
+[1044f54]: https://github.com/thesandoman/jurrgun/commit/1044f54
+[03a7cbf]: https://github.com/thesandoman/jurrgun/commit/03a7cbf
+[b8a74c5]: https://github.com/thesandoman/jurrgun/commit/b8a74c5
+[a61cb4a]: https://github.com/thesandoman/jurrgun/commit/a61cb4a
+[54c4eb7]: https://github.com/thesandoman/jurrgun/commit/54c4eb7
+[fc630f5]: https://github.com/thesandoman/jurrgun/commit/fc630f5
+[d1f5b28]: https://github.com/thesandoman/jurrgun/commit/d1f5b28
+[bdb6c7a]: https://github.com/thesandoman/jurrgun/commit/bdb6c7a
+[ba74ce8]: https://github.com/thesandoman/jurrgun/commit/ba74ce8
+[928461e]: https://github.com/thesandoman/jurrgun/commit/928461e
+[90316c1]: https://github.com/thesandoman/jurrgun/commit/90316c1
+[3f641ad]: https://github.com/thesandoman/jurrgun/commit/3f641ad
+[b742725]: https://github.com/thesandoman/jurrgun/commit/b742725
+[91cb496]: https://github.com/thesandoman/jurrgun/commit/91cb496
+[5d6515d]: https://github.com/thesandoman/jurrgun/commit/5d6515d
+[b9f43c4]: https://github.com/thesandoman/jurrgun/commit/b9f43c4
+[1f2e044]: https://github.com/thesandoman/jurrgun/commit/1f2e044
+[be0ec26]: https://github.com/thesandoman/jurrgun/commit/be0ec26
+[835a494]: https://github.com/thesandoman/jurrgun/commit/835a494
+[15524a5]: https://github.com/thesandoman/jurrgun/commit/15524a5
+[35aeeff]: https://github.com/thesandoman/jurrgun/commit/35aeeff
+[7463a31]: https://github.com/thesandoman/jurrgun/commit/7463a31
+[beda95b]: https://github.com/thesandoman/jurrgun/commit/beda95b
+[d319bf1]: https://github.com/thesandoman/jurrgun/commit/d319bf1
+[edf5edb]: https://github.com/thesandoman/jurrgun/commit/edf5edb
+[3534d93]: https://github.com/thesandoman/jurrgun/commit/3534d93
+[a2852d2]: https://github.com/thesandoman/jurrgun/commit/a2852d2
+[fb03d9f]: https://github.com/thesandoman/jurrgun/commit/fb03d9f
