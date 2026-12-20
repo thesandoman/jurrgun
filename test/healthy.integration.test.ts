@@ -124,6 +124,23 @@ describe.skipIf(!HAS_DB)("healthy limits", () => {
     expect(await db().select().from(registrations).where(and(eq(registrations.accountId, m.id), eq(registrations.eventId, over)))).toHaveLength(0);
   });
 
+  it("the rhythm check keeps the join code and the rules tick, so 'Yes, count me in' works", async () => {
+    const m = await createMember();
+    await req("/settings/habits", { cookie: m.cookie, form: { rhythm: "1" } });
+    const wed = new Date(Date.now() + 10 * DAY);
+    wed.setUTCHours(5, 0, 0, 0);
+    wed.setUTCDate(wed.getUTCDate() + ((3 - wed.getUTCDay() + 7) % 7));
+    const base = wed.getTime();
+    const e1 = await event({ startsAt: new Date(base) });
+    const e2 = await event({ startsAt: new Date(base + 3600_000 * 3), alcoholServed: true, groupLabel: "Chula students", groupJoinCode: "CHULA-26" });
+    expect((await req(`/events/${e1}/rsvp`, { cookie: m.cookie, form: { go: "1" } })).status).toBe(302);
+    const ask = await req(`/events/${e2}/rsvp`, { cookie: m.cookie, form: { joinCode: "CHULA-26", disclaimer: "1" } });
+    expect(ask.status).toBe(200);
+    const html = await ask.text();
+    expect(html).toMatch(/name="joinCode"[^>]*value="CHULA-26"|value="CHULA-26"[^>]*name="joinCode"/);
+    expect(html).toMatch(/name="disclaimer"[^>]*value="1"|value="1"[^>]*name="disclaimer"/);
+  });
+
   it("pause: set and lift; an RSVP ends it", async () => {
     const m = await createMember();
     await req("/settings/habits", { cookie: m.cookie, form: { pause: "2" } });

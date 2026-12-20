@@ -295,6 +295,9 @@ eventRoutes.post("/events/:id/rsvp", requireMember, async (c) => {
           <input type="hidden" name="rhythmOk" value="1" />
           {str(body.wantsBuddy) ? <input type="hidden" name="wantsBuddy" value={str(body.wantsBuddy)} /> : null}
           {str(body.plusOneUsername) ? <input type="hidden" name="plusOneUsername" value={str(body.plusOneUsername)} /> : null}
+          {str(body.joinCode) ? <input type="hidden" name="joinCode" value={str(body.joinCode)} /> : null}
+          {str(body.disclaimer) === "1" ? <input type="hidden" name="disclaimer" value="1" /> : null}
+          {str(body.freeSeat) === "1" ? <input type="hidden" name="freeSeat" value="1" /> : null}
           <Button>{t("ใช่ ไปด้วย", "Yes, count me in")}</Button>
           <LinkButton href={`/events/${id}`} kind="ghost">{t("ไว้คราวหน้า", "Maybe next week")}</LinkButton>
         </form>
